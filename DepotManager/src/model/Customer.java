@@ -27,6 +27,22 @@ public class Customer {
      */
     public Customer(int sequenceNumber, String name, String parcelId) {
         // TODO: implement this constructor as described in the Javadoc above.
+
+        if (sequenceNumber < 0){
+            throw new IllegalArgumentException("Customer position can not be negative");
+        }
+
+        if (name == null || name.isBlank()){
+            throw new IllegalArgumentException("Customer name can not be null or blank");
+        }
+
+        if(parcelId == null || parcelId.isBlank()){
+            throw new IllegalArgumentException("Parcel ID can not be null or blank");
+        }
+
+        this.sequenceNumber = sequenceNumber;
+        this.name = name;
+        this.parcelId = parcelId;
     }
 
     /**
@@ -34,7 +50,7 @@ public class Customer {
      */
     public int getSequenceNumber() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return sequenceNumber; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -42,7 +58,7 @@ public class Customer {
      */
     public String getName() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return name; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -50,7 +66,7 @@ public class Customer {
      */
     public String getParcelId() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return parcelId; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -63,7 +79,11 @@ public class Customer {
     @Override
     public boolean equals(Object o) {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return (o instanceof Customer)
+                && sequenceNumber == ((Customer) o).sequenceNumber
+                && name == ((Customer) o).name
+                && parcelId == ((Customer) o).parcelId;
+        // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -73,7 +93,7 @@ public class Customer {
     @Override
     public int hashCode() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return parcelId.hashCode(); // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -83,6 +103,8 @@ public class Customer {
     @Override
     public String toString() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return "Queue Position: " + sequenceNumber
+                + "Name: " + name
+                + "Requested ParcelID: " + parcelId; // placeholder so that the class compiles: replace it
     }
 }
