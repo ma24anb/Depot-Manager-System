@@ -31,6 +31,11 @@ public class ParcelMap {
      */
     public void addParcel(Parcel parcel) {
         // TODO: implement this method as described in the Javadoc above.
+        if (parcel == null) {
+            throw new IllegalArgumentException("Parcel is null");
+        }
+        parcels.put(parcel.getId(), parcel);
+
     }
 
     /**
@@ -39,7 +44,11 @@ public class ParcelMap {
      */
     public Parcel getParcel(String id) {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        if (parcels.get(id) == null){
+            return null;
+        }
+            return parcels.get(id);
+
     }
 
     /**
@@ -48,7 +57,7 @@ public class ParcelMap {
      */
     public boolean containsParcel(String id) {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return parcels.containsKey(id);
     }
 
     /**
@@ -59,7 +68,7 @@ public class ParcelMap {
      */
     public Parcel removeParcel(String id) {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return parcels.remove(id);
     }
 
     /**
@@ -67,7 +76,7 @@ public class ParcelMap {
      */
     public int size() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return parcels.size();
     }
 
     /**
@@ -76,7 +85,7 @@ public class ParcelMap {
      */
     public List<Parcel> getAllParcels() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+            return List.copyOf(parcels.values());
     }
 
     /**
@@ -85,7 +94,16 @@ public class ParcelMap {
      */
     public List<Parcel> getUncollectedParcels() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        List<Parcel> uncollected = new ArrayList<>();
+
+        for (Parcel p : parcels.values()){
+            if (!p.isCollected()){
+                uncollected.add(p);
+
+            }
+        }
+
+        return uncollected; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -98,6 +116,22 @@ public class ParcelMap {
      */
     public List<Parcel> getUncollectedSortedByDaysInDepot() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        // unsorted list
+
+        List<Parcel> sorted = new ArrayList<>();
+
+        for (Parcel p : parcels.values()){
+            if (!p.isCollected()){
+                int i = 0;
+                while (i < sorted.size() && sorted.get(i).getDaysInDepot() > p.getDaysInDepot()){
+                    i++;
+                }
+
+                sorted.add(i, p);
+
+            }
+        }
+
+        return sorted;
     }
 }

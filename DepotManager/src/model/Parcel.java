@@ -80,7 +80,7 @@ public class Parcel {
      */
     public String getId() {
         // TODO: implement this method as described in the Javadoc above.
-        return id; // placeholder so that the class compiles: replace it
+        return id;
     }
 
     /**
@@ -88,7 +88,7 @@ public class Parcel {
      */
     public double getWeight() {
         // TODO: implement this method as described in the Javadoc above.
-        return weight; // placeholder so that the class compiles: replace it
+        return weight;
     }
 
     /**
@@ -96,7 +96,7 @@ public class Parcel {
      */
     public double getLength() {
         // TODO: implement this method as described in the Javadoc above.
-        return length; // placeholder so that the class compiles: replace it
+        return length;
     }
 
     /**
@@ -104,7 +104,7 @@ public class Parcel {
      */
     public double getWidth() {
         // TODO: implement this method as described in the Javadoc above.
-        return width; // placeholder so that the class compiles: replace it
+        return width;
     }
 
     /**
@@ -112,7 +112,7 @@ public class Parcel {
      */
     public double getHeight() {
         // TODO: implement this method as described in the Javadoc above.
-        return height; // placeholder so that the class compiles: replace it
+        return height;
     }
 
     /**
@@ -120,7 +120,7 @@ public class Parcel {
      */
     public int getDaysInDepot() {
         // TODO: implement this method as described in the Javadoc above.
-        return daysInDepot; // placeholder so that the class compiles: replace it
+        return daysInDepot;
     }
 
     /**
@@ -160,7 +160,7 @@ public class Parcel {
     public boolean equals(Object o) {
         // TODO: implement this method as described in the Javadoc above.
         return (o instanceof Parcel) && id == ((Parcel) o).id;
-        // placeholder so that the class compiles: replace it
+
     }
 
     /**
@@ -169,7 +169,7 @@ public class Parcel {
     @Override
     public int hashCode() {
         // TODO: implement this method as described in the Javadoc above.
-        return id.hashCode(); // placeholder so that the class compiles: replace it
+        return id.hashCode();
     }
 
     /**
@@ -183,6 +183,6 @@ public class Parcel {
                 + "Weight: " + weight
                 + "Volume: " + getVolume()
                 + "Days in Depot: " +daysInDepot
-                + "Status: " + collected; // placeholder so that the class compiles: replace it
+                + "Status: " + collected;
     }
 }

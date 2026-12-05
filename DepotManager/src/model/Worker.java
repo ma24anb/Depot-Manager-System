@@ -28,6 +28,11 @@ public class Worker {
      */
     public Worker(String name) {
         // TODO: implement this constructor as described in the Javadoc above.
+        if (name == null || name.isBlank()){
+            throw new IllegalArgumentException("Worker name can not be null or blank");
+        }
+
+        this.name = name;
     }
 
     /**
@@ -35,7 +40,7 @@ public class Worker {
      */
     public String getName() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return name; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -44,7 +49,14 @@ public class Worker {
      */
     public double calculateFee(Parcel parcel) {
         // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+
+
+        double fee = (parcel.getWeight() * 0.5) + (parcel.getVolume() * 0.1)
+                +(parcel.getDaysInDepot() * 0.2) ;
+        if (parcel.getId().contains("X")) {
+            fee *= 0.9;
+        }
+        return Math.round(fee); // MUST STILL ROUND THE NUMBER TO 2DP
     }
 
     /**
