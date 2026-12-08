@@ -29,18 +29,25 @@ public class CustomerQueue {
      */
     public void enqueue(Customer customer) {
         // TODO: implement this method as described in the Javadoc above.
+        if ( customer == null){
+            throw new IllegalArgumentException("Customer is null");
+        }
+        queue.add(customer);
     }
 
     /** Removes and returns the customer at the front of the queue, or null if empty. */
     public Customer dequeue() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return queue.poll(); // placeholder so that the class compiles: replace it
     }
 
     /** Returns the customer at the front of the queue without removing them, or null if empty. */
     public Customer peek() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        if (queue.size() == 0){
+            return null;
+        }
+        return queue.peek(); // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -48,7 +55,7 @@ public class CustomerQueue {
      */
     public boolean isEmpty() {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return queue.isEmpty(); // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -56,7 +63,7 @@ public class CustomerQueue {
      */
     public int size() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return queue.size(); // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -66,12 +73,24 @@ public class CustomerQueue {
      */
     public boolean removeBySequenceNumber(int sequenceNumber) {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+
+        for (Customer c: queue ){
+            if (c.getSequenceNumber() == sequenceNumber){
+                queue.poll();
+                return true;
+            }
+
+        }
+                return false;
     }
 
     /** An unmodifiable, ordered snapshot of the current queue, for display purposes. */
     public List<Customer> getQueueSnapshot() {
-        // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        // TODO: implement this method as described in the Javadoc above
+        List<Customer> snapshot = new ArrayList<>();
+        for (Customer customer : queue){
+            snapshot.add(customer);
+        }
+        return Collections.unmodifiableList(snapshot); // placeholder so that the class compiles: replace it
     }
 }

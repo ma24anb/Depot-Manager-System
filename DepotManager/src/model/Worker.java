@@ -70,6 +70,7 @@ public class Worker {
      */
     public ProcessingResult processNextCustomer(CustomerQueue queue, ParcelMap parcels) {
         // TODO: implement this method as described in the Javadoc above.
+
         return null; // placeholder so that the class compiles: replace it
     }
 }
