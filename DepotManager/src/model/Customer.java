@@ -79,11 +79,11 @@ public class Customer {
     @Override
     public boolean equals(Object o) {
         // TODO: implement this method as described in the Javadoc above.
-        return (o instanceof Customer)
-                && sequenceNumber == ((Customer) o).sequenceNumber
-                && name == ((Customer) o).name
-                && parcelId == ((Customer) o).parcelId;
-        // placeholder so that the class compiles: replace it
+        if (this == o) return true;
+        if (!(o instanceof Customer )) return false;
+        return Objects.equals(((Customer) o).sequenceNumber,sequenceNumber) &&
+                Objects.equals(((Customer) o).name,name) &&
+                Objects.equals(((Customer) o).parcelId,parcelId) ;
     }
 
     /**
@@ -93,7 +93,7 @@ public class Customer {
     @Override
     public int hashCode() {
         // TODO: implement this method as described in the Javadoc above.
-        return parcelId.hashCode(); // placeholder so that the class compiles: replace it
+        return Objects.hash(sequenceNumber,name,parcelId); // placeholder so that the class compiles: replace it
     }
 
     /**
