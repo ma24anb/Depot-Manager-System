@@ -24,6 +24,11 @@ public final class ProcessingResult {
      */
     private ProcessingResult(boolean success, String message, Customer customer, Parcel parcel, double fee) {
         // TODO: implement this constructor as described in the Javadoc above.
+        this.success = success;
+        this.message = message;
+        this.customer = customer;
+        this.parcel = parcel;
+        this.fee = fee;
     }
 
     /**
@@ -37,7 +42,9 @@ public final class ProcessingResult {
      */
     public static ProcessingResult success(Customer customer, Parcel parcel, double fee) {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        String  message = parcel + " collected by " + customer + ", fee £" + fee + ".";
+
+        return new ProcessingResult(true, message, customer, parcel,fee);
     }
 
     /**
@@ -49,7 +56,8 @@ public final class ProcessingResult {
      */
     public static ProcessingResult failure(String message) {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+
+        return new ProcessingResult(false, message, null, null,0.0);
     }
 
     /**
@@ -57,7 +65,7 @@ public final class ProcessingResult {
      */
     public boolean isSuccess() {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return success;
     }
 
     /**
@@ -65,15 +73,17 @@ public final class ProcessingResult {
      */
     public String getMessage() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return message;
     }
-
     /**
      * @return the customer processed, or null for a failed result
      */
     public Customer getCustomer() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        if (!success){
+            return null;
+        }
+        return customer;
     }
 
     /**
@@ -81,7 +91,10 @@ public final class ProcessingResult {
      */
     public Parcel getParcel() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        if (!success){
+            return null;
+        }
+        return parcel;
     }
 
     /**
@@ -89,7 +102,10 @@ public final class ProcessingResult {
      */
     public double getFee() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+        if (!success){
+            return 0.0;
+        }
+        return fee;
     }
 
     /**
@@ -98,6 +114,6 @@ public final class ProcessingResult {
     @Override
     public String toString() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return message; // placeholder so that the class compiles: replace it
     }
 }

@@ -56,7 +56,7 @@ public class Worker {
         if (parcel.getId().contains("X")) {
             fee *= 0.9;
         }
-        return Math.round(fee); // MUST STILL ROUND THE NUMBER TO 2DP
+        return Math.ceil(fee * 100.0)/ 100.0; // MUST STILL ROUND THE NUMBER TO 2DP
     }
 
     /**
@@ -71,6 +71,6 @@ public class Worker {
     public ProcessingResult processNextCustomer(CustomerQueue queue, ParcelMap parcels) {
         // TODO: implement this method as described in the Javadoc above.
 
-        return null; // placeholder so that the class compiles: replace it
+    return null; // placeholder so that the class compiles: replace it
     }
 }
