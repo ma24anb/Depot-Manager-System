@@ -51,5 +51,53 @@ public final class ReportWriter {
      */
     public static void writeReport(String filePath, ParcelMap parcelMap) throws IOException {
         // TODO: implement this method as described in the Javadoc above.
+        Worker worker = new Worker("Manar");
+        int collectedCount = 0;
+        double total_fee = 0.0;
+
+       String collected = "";
+       String uncollected = "";
+       double fee = 0.0;
+
+        for (Parcel parcel : parcelMap.getAllParcels()){
+            if (parcel.isCollected()){
+                fee = worker.calculateFee(parcel);
+
+               collected += (parcel.getId() + " - £" + fee + "\n");
+
+                collectedCount++;
+                total_fee += fee;
+            }
+
+            if (!parcel.isCollected()){
+                uncollected += (parcel.getId() + parcel.getWeight() + parcel.getVolume() + fee + "\n");
+
+            }
+        }
+        if (collectedCount == 0){
+            collected = "none";
+        }
+        if (collected.isEmpty()){
+            uncollected = "none";
+        }
+
+        String report =
+                "=== END OF DAY REPORT ===\n"
+                        + "COLLECTED PARCELS: \n"
+                + "ID----------|fee----------\n"
+                        + collected + "\n"
+                + "UNCOLLECTED PARCELS: \n" + uncollected + "\n"
+                + "SUMMARY: \n"
+                + "Total parcels: " + parcelMap.size() + "\n"
+                + "Collected: " +   collectedCount + "\n"
+                + "Uncollected: " + parcelMap.getUncollectedParcels().size()
+                + "Total fees collected: £" + String.format("%.2f", total_fee);
+
+        try (FileOutputStream output = new FileOutputStream(filePath)){
+            output.write(report.getBytes(StandardCharsets.UTF_8));
+            System.out.println("Successfully wrote to file.");
+        } catch (IOException e) {
+            throw new IOException("Unable to write the end of day report");
+        }
     }
 }

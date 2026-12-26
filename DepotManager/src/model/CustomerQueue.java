@@ -44,7 +44,7 @@ public class CustomerQueue {
     /** Returns the customer at the front of the queue without removing them, or null if empty. */
     public Customer peek() {
         // TODO: implement this method as described in the Javadoc above.
-        if (queue.size() == 0){
+        if (queue.isEmpty()){
             return null;
         }
         return queue.peek(); // placeholder so that the class compiles: replace it
@@ -74,20 +74,24 @@ public class CustomerQueue {
     public boolean removeBySequenceNumber(int sequenceNumber) {
         // TODO: implement this method as described in the Javadoc above.
 
-        for (Customer c: queue ){
+        Iterator<Customer> iterator = queue.iterator();
+
+        while (iterator.hasNext()){
+
+            Customer c = iterator.next();
+
             if (c.getSequenceNumber() == sequenceNumber){
-                queue.poll();
+                iterator.remove();
                 return true;
             }
-
         }
-                return false;
+        return false;
     }
 
     /** An unmodifiable, ordered snapshot of the current queue, for display purposes. */
     public List<Customer> getQueueSnapshot() {
         // TODO: implement this method as described in the Javadoc above
-        List<Customer> snapshot = new ArrayList<>();
+        List<Customer> snapshot = new ArrayList<Customer>();
         for (Customer customer : queue){
             snapshot.add(customer);
         }
