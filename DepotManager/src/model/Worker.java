@@ -49,14 +49,18 @@ public class Worker {
      */
     public double calculateFee(Parcel parcel) {
         // TODO: implement this method as described in the Javadoc above.
+        if (parcel != null) {
 
-
-        double fee = (parcel.getWeight() * 0.5) + (parcel.getVolume() * 0.1)
-                +(parcel.getDaysInDepot() * 0.2) ;
-        if (parcel.getId().contains("X")) {
-            fee *= 0.9;
+            double fee = (parcel.getWeight() * 0.5) + (parcel.getVolume() * 0.1)
+                    + (parcel.getDaysInDepot() * 0.2);
+            if (parcel.getId().contains("X")) {
+                fee *= 0.9;
+            }
+            return Math.ceil(fee * 100.0) / 100.0;
+        }else{
+            throw new IllegalArgumentException("Parcel is null");
         }
-        return Math.ceil(fee * 100.0)/ 100.0; // MUST STILL ROUND THE NUMBER TO 2DP
+
     }
 
     /**
@@ -68,9 +72,46 @@ public class Worker {
      * queue is empty, if the customer's parcel cannot be found, or if that
      * parcel has already been collected.
      */
-    public ProcessingResult processNextCustomer(CustomerQueue queue, ParcelMap parcels) {
+     public ProcessingResult processNextCustomer(CustomerQueue queue, ParcelMap parcels) {
         // TODO: implement this method as described in the Javadoc above.
+        if (queue == null){
+            throw new IllegalArgumentException("Queue can not be null.");
+        }
+        if (parcels == null){
+           throw new IllegalArgumentException("ParcelMap can not be null.");
+        }
 
-    return null; // placeholder so that the class compiles: replace it
+
+        if (queue.isEmpty()){
+            return ProcessingResult.failure("The Queue is Empty, no customer in the queue.");
+        }
+
+        if (queue.peek().getParcelId() == null){
+            queue.dequeue();
+            return ProcessingResult.failure("Customer does not have a a parcel to pick up.");
+        }
+
+        Customer customer = queue.peek();
+        Parcel parcel = parcels.getParcel(customer.getParcelId());
+        if (parcel == null){
+            queue.dequeue();
+            return ProcessingResult.failure("Parcel is not found.");
+        }
+        if (parcel.isCollected()){
+            queue.dequeue();
+            return ProcessingResult.failure("Parcel already collected.");
+        }
+
+        double fee = calculateFee(parcel);
+
+        parcel.setCollected(true);
+        queue.dequeue();
+        Log.getInstance().logEvent(
+                "Customer collected parcel " + customer.getParcelId()
+                + " Fee: £" + fee
+        );
+        return ProcessingResult.success(customer,parcel,fee);
+
+
     }
 }
