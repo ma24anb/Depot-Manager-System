@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 /**
  * Reads Parcel and Customer data from plain-text, comma-separated files.
  *
@@ -47,7 +48,54 @@ public final class DataLoader {
      */
     public static List<Parcel> loadParcels(String filePath) throws IOException, InvalidParcelDataException {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+
+        ArrayList<Parcel> parcels = new ArrayList<Parcel>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))){
+
+            String line;
+            while ((line = br.readLine()) != null) {
+
+                String[] fields = line.split(",", -1);
+
+                line = line.trim();
+
+                // continue if the line is empty or starts with #
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+                // trim Individula fields
+
+                // fields must be 6
+                if (fields.length != 6) {
+                    throw new InvalidParcelDataException("Invalid number of fields");
+                }
+
+
+                // field 0:id, 1:weight,2:length,3:width,4:height,5:daysInDepot
+                // validating field content
+                try {
+
+                    String id = fields[0];
+                    double weight = Double.parseDouble(fields[1]);
+                    double length = Double.parseDouble(fields[2]);
+                    double width = Double.parseDouble(fields[3]);
+                    double height = Double.parseDouble(fields[4]);
+                    int daysInDepot = Integer.parseInt(fields[5]);
+
+                    Parcel parcel = new Parcel(id, weight, length, width, height, daysInDepot);
+
+                    parcels.add(parcel);
+                } catch (NumberFormatException e) {
+                    throw new InvalidParcelDataException("Invalid numeric parcel data ");
+                }
+
+            }
+        } catch (IOException e) {
+            throw new IOException("File cannot be read.");
+        }
+
+        return parcels; // placeholder so that the class compiles: replace it
     }
 
     /**
@@ -61,6 +109,45 @@ public final class DataLoader {
      */
     public static List<Customer> loadCustomers(String filePath) throws IOException {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+
+        ArrayList<Customer> customers = new ArrayList<Customer>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))){
+
+            String line;
+            while ((line = br.readLine()) != null) {
+                line = line.trim();
+
+
+                // continue if the line is empty or starts with #
+                if (line.isEmpty() || line.startsWith("#")) {
+                    continue;
+                }
+
+                String[] fields = line.split(",", -1);
+
+                // fields must be 3
+                if (fields.length != 3) {
+                    throw new IOException("Invalid number of fields for a customer.");
+                }
+
+
+                // field 0:sequenceNumber,1:name,2:parcelId
+
+                int sequenceNumber = Integer.parseInt(fields[0]);
+                String name = fields[1];
+                String parcelId = fields[2];
+
+                Customer customer = new Customer(sequenceNumber,name,parcelId);
+                customers.add(customer);
+
+
+            }
+        } catch (IOException e) {
+            throw new IOException("File cannot be read.");
+        }
+
+
+        return customers;
     }
 }
