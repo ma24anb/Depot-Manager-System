@@ -50,6 +50,21 @@ public class DepotController {
      */
     public DepotController(ParcelMap parcelMap, CustomerQueue customerQueue, Worker worker) {
         // TODO: implement this constructor as described in the Javadoc above.
+        if (parcelMap == null) {
+            throw new IllegalArgumentException("ParcelMap has a null argument");
+        }
+        if (customerQueue == null) {
+            throw new IllegalArgumentException("CustomerQueue has a null argument");
+        }
+
+        if (worker == null) {
+            throw new IllegalArgumentException("Worker is a null argument.");
+        }
+
+        this.parcelMap = parcelMap;
+        this.customerQueue = customerQueue;
+        this.worker = worker;
+
     }
 
     /**
@@ -60,6 +75,11 @@ public class DepotController {
      */
     public void addListener(DepotListener listener) {
         // TODO: implement this method as described in the Javadoc above.
+
+        if (listener == null){
+            return;
+        }
+        listeners.add(listener);
     }
 
     /**
@@ -70,6 +90,7 @@ public class DepotController {
      */
     public void removeListener(DepotListener listener) {
         // TODO: implement this method as described in the Javadoc above.
+        listeners.remove(listener);
     }
 
     /**
@@ -79,6 +100,11 @@ public class DepotController {
      */
     private void notifyListeners() {
         // TODO: implement this method as described in the Javadoc above.
+
+        for (DepotListener listener : listeners){
+            listener.onDepotUpdated();
+        }
+
     }
 
     /**
@@ -86,7 +112,7 @@ public class DepotController {
      */
     public ParcelMap getParcelMap() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return parcelMap;
     }
 
     /**
@@ -94,7 +120,7 @@ public class DepotController {
      */
     public CustomerQueue getCustomerQueue() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return  customerQueue;
     }
 
     /**
@@ -105,6 +131,9 @@ public class DepotController {
      */
     public void addParcel(Parcel parcel) {
         // TODO: implement this method as described in the Javadoc above.
+        parcelMap.addParcel(parcel);
+        Log.getInstance().logEvent("Parcel " + parcel.getId() + " added to depot.");
+        notifyListeners();
     }
 
     /**
@@ -116,6 +145,9 @@ public class DepotController {
      */
     public void addCustomerToQueue(Customer customer) {
         // TODO: implement this method as described in the Javadoc above.
+        customerQueue.enqueue(customer);
+        Log.getInstance().logEvent("Customer "+ customer.getName() + " joined the queue");
+        notifyListeners();
     }
 
     /**
@@ -126,7 +158,9 @@ public class DepotController {
      */
     public ProcessingResult processNextCustomer() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        ProcessingResult result = worker.processNextCustomer(customerQueue,parcelMap);
+        notifyListeners();
+        return result;
     }
 
     /**
@@ -140,6 +174,13 @@ public class DepotController {
      */
     public void loadParcelsFromFile(String filePath) throws IOException, InvalidParcelDataException {
         // TODO: implement this method as described in the Javadoc above.
+        List<Parcel> parcels = DataLoader.loadParcels(filePath);
+        for (Parcel parcel : parcels){
+            parcelMap.addParcel(parcel);
+        }
+        Log.getInstance().logEvent(parcelMap.size() + " parcels loaded from " + filePath);
+        notifyListeners();
+
     }
 
     /**
@@ -153,6 +194,13 @@ public class DepotController {
      */
     public void loadCustomersFromFile(String filePath) throws IOException {
         // TODO: implement this method as described in the Javadoc above.
+
+        List<Customer> customers = DataLoader.loadCustomers(filePath);
+        for (Customer customer : customers){
+            customerQueue.enqueue(customer);
+        }
+        Log.getInstance().logEvent(customerQueue.size() + " parcels loaded from " + filePath);
+        notifyListeners();
     }
 
     /**
@@ -162,5 +210,8 @@ public class DepotController {
      */
     public void endDay(String reportFilePath, String logFilePath) throws IOException {
         // TODO: implement this method as described in the Javadoc above.
+        ReportWriter.writeReport(reportFilePath,parcelMap);
+        Log.getInstance().writeToFile(logFilePath);
+
     }
 }
