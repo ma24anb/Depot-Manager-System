@@ -174,14 +174,16 @@ public class DepotController {
      */
     public void loadParcelsFromFile(String filePath) throws IOException, InvalidParcelDataException {
         // TODO: implement this method as described in the Javadoc above.
-        List<Parcel> parcels = DataLoader.loadParcels(filePath);
-        for (Parcel parcel : parcels){
-            parcelMap.addParcel(parcel);
-        }
-        Log.getInstance().logEvent(parcelMap.size() + " parcels loaded from " + filePath);
-        notifyListeners();
 
+        List<Parcel> parcels = DataLoader.loadParcels(filePath);
+        for (Parcel parcel : parcels) {
+            parcelMap.addParcel(parcel);
+            }
+        Log.getInstance().logEvent(parcels.size() + " parcels loaded from " + filePath);
+        notifyListeners();
     }
+
+
 
     /**
      * Loads customers from a file using DataLoader.loadCustomers, adds each
@@ -192,17 +194,16 @@ public class DepotController {
      * @param filePath path of the customer data file
      * @throws IOException if the file cannot be read or a line is malformed
      */
-    public void loadCustomersFromFile(String filePath) throws IOException {
+    public void loadCustomersFromFile(String filePath) throws IOException{
         // TODO: implement this method as described in the Javadoc above.
 
         List<Customer> customers = DataLoader.loadCustomers(filePath);
         for (Customer customer : customers){
             customerQueue.enqueue(customer);
         }
-        Log.getInstance().logEvent(customerQueue.size() + " parcels loaded from " + filePath);
+        Log.getInstance().logEvent(customers.size() + " customers loaded from" + filePath);
         notifyListeners();
     }
-
     /**
      * Ends the working day: writes the final report (collected parcels and
      * fees, uncollected parcels, counts and totals) and the log file to
