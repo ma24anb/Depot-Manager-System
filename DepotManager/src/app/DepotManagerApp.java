@@ -35,7 +35,17 @@ public class DepotManagerApp {
 
         DepotController depotController = new DepotController(parcelMap, customerQueue,worker);
 
-        depotController.loadParcelsFromFile("data/parcels.txt");
+
+        try{
+            depotController.loadCustomersFromFile("data/customers.txt" );
+            depotController.loadParcelsFromFile("data/parcels.txt");
+
+        }catch (Exception e){
+
+            System.err.println("Could not open file");
+        }
+
+        // DepotManger Frame
 
 
     }
