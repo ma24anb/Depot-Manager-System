@@ -28,5 +28,18 @@ public class DepotManagerApp {
      */
     public static void main(String[] args) {
         // TODO: implement this method as described in the Javadoc above.
+        ParcelMap parcelMap = new ParcelMap();
+        CustomerQueue customerQueue = new CustomerQueue();
+        Worker worker = new Worker("Worker");
+
+        DepotController depotController = new DepotController(parcelMap, customerQueue, worker);
+
+        depotController.loadCustomersFromFile('data/customers.txt');
+        depotController.loadParcelsFromFile('data/parcels.txt');
+
+        // depot maneger frame
+
+
+
     }
 }
